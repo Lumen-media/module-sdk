@@ -378,12 +378,10 @@ export type LyricsHostAPI = Record<string, never>;
  */
 export type MediaType = "audio" | "video" | "image";
 
-
 /**
  * Lightweight library entry.
  */
 export interface MediaRef {
-
 	id: string;
 	path: string;
 	name: string;
