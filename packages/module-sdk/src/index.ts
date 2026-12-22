@@ -489,7 +489,11 @@ export interface QueueHostAPI {
 	registerAction<T = unknown>(spec: QueueActionSpec<T>): Disposable;
 	addTrigger?(triggerId: string, config: unknown): void;
 	addUrl?(input: {
-		url: string;
+		url?: string;
+		/** YouTube playlist URL. The host expands it into individual queue items. */
+		playlistUrl?: string;
+		/** Alternative to `playlistUrl`: a bare YouTube playlist ID. */
+		playlistId?: string;
 		position?: "end" | "next";
 		duration?: number;
 	}): Promise<void>;
